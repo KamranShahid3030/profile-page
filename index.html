@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamran Shahid — Electrical & Computer Engineer</title>
+  <style>
+    :root {
+      --bg:       #070c18;
+      --surface:  #0c1225;
+      --surface2: #101828;
+      --border:   #1a2540;
+      --accent:   #3b82f6;
+      --accent2:  #06b6d4;
+      --green:    #10b981;
+      --text:     #e2e8f0;
+      --muted:    #64748b;
+      --soft:     #94a3b8;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7,12,24,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 40px;
+      height: 56px;
+    }
+
+    .nav-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+
+    .nav-links { display:flex; gap:28px; list-style:none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 72px 32px 64px;
+      display: flex;
+      gap: 52px;
+      align-items: flex-start;
+    }
+
+    .hero-photo {
+      width: 148px;
+      height: 148px;
+      min-width: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      box-shadow: 0 0 0 6px rgba(59,130,246,0.1);
+    }
+
+    .hero-info { flex:1; }
+
+    .hero-info h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--soft);
+      font-size: 0.83rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--accent); }
+    .contact-item .icon { font-size: 0.9rem; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.2);
+      color: var(--accent);
+      font-size: 0.73rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hero-cta {
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity:0.85; transform:translateY(-1px); }
+
+    /* ── Shared Section Layout ── */
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 32px;
+    }
+
+    /* ── Summary ── */
+    .summary-text {
+      color: var(--soft);
+      font-size: 0.95rem;
+      max-width: 780px;
+      line-height: 1.85;
+    }
+
+    /* ── Skills ── */
+    .skills-table { width:100%; border-collapse:collapse; }
+    .skills-table tr { border-bottom: 1px solid var(--border); }
+    .skills-table tr:last-child { border-bottom:none; }
+    .skills-table td { padding: 14px 0; vertical-align: top; }
+    .skills-cat {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      width: 150px;
+      padding-top: 16px;
+    }
+    .skill-tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .skill-tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--soft);
+      font-size: 0.8rem;
+      padding: 5px 13px;
+      border-radius: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Experience Timeline ── */
+    .timeline { display:flex; flex-direction:column; gap:0; }
+
+    .tl-item {
+      display: flex;
+      gap: 24px;
+      padding-bottom: 36px;
+      position: relative;
+    }
+
+    .tl-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 20px;
+      flex-shrink: 0;
+    }
+
+    .tl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .tl-line {
+      width: 2px;
+      flex: 1;
+      background: var(--border);
+      margin-top: 6px;
+    }
+
+    .tl-item:last-child .tl-line { display:none; }
+
+    .tl-body { flex:1; }
+
+    .tl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 3px;
+    }
+
+    .tl-role {
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: #fff;
+    }
+
+    .tl-date {
+      color: var(--muted);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .tl-org {
+      color: var(--accent2);
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    .tl-bullets { list-style:none; display:flex; flex-direction:column; gap:6px; }
+    .tl-bullets li {
+      color: var(--soft);
+      font-size: 0.88rem;
+      padding-left: 16px;
+      position: relative;
+    }
+    .tl-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* ── Education ── */
+    .edu-cards { display:flex; flex-direction:column; gap:16px; }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      transition: border-color 0.2s;
+    }
+    .edu-card:hover { border-color: rgba(59,130,246,0.35); }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .edu-degree { font-weight:700; color:#fff; font-size:0.97rem; }
+    .edu-date   { color:var(--muted); font-size:0.8rem; white-space:nowrap; }
+    .edu-school { color:var(--accent2); font-size:0.83rem; margin-bottom:8px; }
+    .edu-detail { color:var(--soft); font-size:0.85rem; }
+
+    .honour-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.25);
+      color: var(--green);
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    /* ── Projects ── */
+    .projects-grid { display:flex; flex-direction:column; gap:16px; }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover {
+      border-color: rgba(59,130,246,0.35);
+      transform: translateY(-2px);
+    }
+
+    .proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .proj-name  { font-weight:700; color:#fff; font-size:0.97rem; }
+    .proj-type  { color:var(--muted); font-size:0.78rem; white-space:nowrap; }
+    .proj-stack { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+
+    .stack-tag {
+      background: rgba(6,182,212,0.07);
+      border: 1px solid rgba(6,182,212,0.2);
+      color: var(--accent2);
+      font-size: 0.75rem;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .proj-desc {
+      color: var(--soft);
+      font-size: 0.87rem;
+    }
+
+    /* ── Skill Tooltip ── */
+    .skill-tag {
+      cursor: pointer;
+    }
+    .skill-tag.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(59,130,246,0.08);
+    }
+    .skill-tooltip {
+      position: fixed;
+      z-index: 200;
+      background: #0c1225;
+      border: 1px solid var(--accent);
+      color: var(--soft);
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      max-width: 320px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .skill-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    /* ── Licenses ── */
+    .license-list { display: flex; flex-direction: column; gap: 12px; }
+    .license-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 22px;
+    }
+    .license-icon { font-size: 1.4rem; }
+    .license-name { font-weight: 600; color: #fff; font-size: 0.92rem; }
+    .license-detail { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer a { color:var(--accent); text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .hero { flex-direction:column; gap:24px; padding:40px 20px; }
+      nav { padding:0 20px; }
+      .nav-links { gap:16px; }
+      .section { padding:40px 20px; }
+      .skills-cat { width:110px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <span class="nav-name">Kamran Shahid</span>
+  <ul class="nav-links">
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#licenses">Licenses</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <img src="ProfilePicture.png" alt="Kamran Shahid" class="hero-photo" />
+  <div class="hero-info">
+    <h1>Kamran Shahid</h1>
+    <p class="hero-title">Electrical &amp; Computer Engineer &nbsp;·&nbsp; MEng, University of Windsor</p>
+
+    <div class="hero-contacts">
+      <a href="mailto:kamranshahid.3030@gmail.com" class="contact-item">
+        <span class="icon">✉</span> kamranshahid.3030@gmail.com
+      </a>
+      <a href="tel:+15199659494" class="contact-item">
+        <span class="icon">📞</span> +1 (519) 965-9494
+      </a>
+      <a href="https://linkedin.com/in/kamranshahid3030/" target="_blank" rel="noopener noreferrer" class="contact-item">
+        <span class="icon">🔗</span> linkedin.com/in/kamranshahid3030/
+      </a>
+      <span class="contact-item">
+        <span class="icon">📍</span> Windsor, ON
+      </span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="MyResume_MainV2.pdf" download class="btn-primary">⬇ Download Resume</a>
+    </div>
+  </div>
+</div>
+
+<!-- Summary -->
+<section class="section" id="summary">
+  <p class="section-label">About</p>
+  <h2 class="section-title">Professional Summary</h2>
+  <p class="summary-text">
+    Electrical &amp; Computer Engineer (MEng, University of Windsor) with hands-on experience in field instrumentation,
+    SCADA/PLC systems, and electrical &amp; control design. Background spans power systems analysis, industrial
+    instrumentation in active oil &amp; gas operations, and end-to-end software/automation development. Strong command
+    of engineering tools (AutoCAD, MATLAB, PowerWorld) with a track record of delivering technical projects independently
+    from scoping to commissioning. Seeking an entry-level Electrical / E&amp;I / Controls Engineering role in Ontario.
+  </p>
+</section>
+
+<!-- Skills -->
+<section class="section" id="skills">
+  <p class="section-label">Capabilities</p>
+  <h2 class="section-title">Technical Skills</h2>
+  <table class="skills-table">
+    <tr>
+      <td class="skills-cat">Electrical / E&amp;I</td>
+      <td>
+        <div class="skill-tags">
+          <span class="skill-tag">SCADA</span>
+          <span class="skill-tag">PLC</span>
+          <span class="skill-tag">Field Instrumentation</span>
+          <span class="skill-tag">Pressure Transmitters</span>
+          <span class="skill-tag">Flow Meters</span>
+          <span class="skill-tag">Level Sensors</span>
+          <span class="skill-tag">Custody Transfer Metering</span>
+          <span class="skill-tag">Calibration</span>
+          <span class="skill-tag">Power Systems Analysis</span>
+          <span class="skill-tag">Power Flow</span>
+          <span class="skill-tag">Single-Line Diagrams</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="skills-cat">Eng. Tools</td>
+      <td>
+        <div class="skill-tags">
+          <span class="skill-tag">AutoCAD</span>
+          <span class="skill-tag">MATLAB / Simulink</span>
+          <span class="skill-tag">PowerWorld Simulator</span>
+          <span class="skill-tag">Xilinx Vivado</span>
+          <span class="skill-tag">PSpice</span>
+          <span class="skill-tag">Proteus</span>
+          <span class="skill-tag">Questa</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="skills-cat">Programming</td>
+      <td>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">C++</span>
+          <span class="skill-tag">C#</span>
+          <span class="skill-tag">Verilog / VHDL</span>
+          <span class="skill-tag">Assembly</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="skills-cat">Software / AI</td>
+      <td>
+        <div class="skill-tags">
+          <span class="skill-tag">scikit-learn</span>
+          <span class="skill-tag">Hugging Face</span>
+          <span class="skill-tag">OpenAI API</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Selenium</span>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td class="skills-cat">Languages</td>
+      <td>
+        <div class="skill-tags">
+          <span class="skill-tag">English — IELTS 7.5</span>
+          <span class="skill-tag">Urdu — Native</span>
+        </div>
+      </td>
+    </tr>
+  </table>
+</section>
+
+<!-- Experience -->
+<section class="section" id="experience">
+  <p class="section-label">Work History</p>
+  <h2 class="section-title">Experience</h2>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-header">
+          <span class="tl-role">Software Automation Engineer — Independent / Contract</span>
+          <span class="tl-date">2022 – Present</span>
+        </div>
+        <p class="tl-org">Remote &nbsp;·&nbsp; International Clients</p>
+        <ul class="tl-bullets">
+          <li>Designed and delivered Python and C++ automation systems for international clients, cutting manual processing time by 80%+ across varied operational workflows.</li>
+          <li>Owned the full engineering lifecycle — requirements gathering, system design, development, testing, deployment, and ongoing support — for a long-running product with active paying clients.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-header">
+          <span class="tl-role">Instrumentation Intern — Mari Petroleum Company Limited</span>
+          <span class="tl-date">Aug – Sep 2022</span>
+        </div>
+        <p class="tl-org">Daharki, Pakistan &nbsp;·&nbsp; Oil &amp; Gas Production</p>
+        <ul class="tl-bullets">
+          <li>Deployed and calibrated field instrumentation — pressure transmitters, flow meters, and level sensors — in active oil &amp; gas production environments.</li>
+          <li>Monitored SCADA systems for real-time flow measurement and custody transfer metering; diagnosed PLC-linked faults and documented calibration records per HSE protocols.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-header">
+          <span class="tl-role">Concurrent Part-Time Roles — Petro-Canada &amp; Mastronardi Produce</span>
+          <span class="tl-date">2024 – Present</span>
+        </div>
+        <p class="tl-org">Windsor &amp; Kingsville, ON &nbsp;·&nbsp; Held while completing MEng and job-searching</p>
+        <ul class="tl-bullets">
+          <li>Canadian customer-service and quality-control experience in a HACCP-compliant production environment; demonstrated reliability and workplace adaptability.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Education -->
+<section class="section" id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+
+  <div class="edu-cards">
+
+    <div class="edu-card">
+      <div class="edu-header">
+        <span class="edu-degree">Master of Engineering — Electrical &amp; Computer Engineering</span>
+        <span class="edu-date">Jan 2025 – Apr 2026</span>
+      </div>
+      <p class="edu-school">University of Windsor &nbsp;·&nbsp; Windsor, ON &nbsp;·&nbsp; CGPA: 87.5%</p>
+      <p class="edu-detail">
+        Relevant coursework: Power System Analysis (transient &amp; voltage stability, fault analysis),
+        Power Systems (transmission line models, power flow, Gauss-Seidel &amp; Newton-Raphson),
+        Advanced Digital Design.
+      </p>
+      <div class="honour-badge">🏅 Master of Engineering Honour Roll — Faculty of Engineering</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-header">
+        <span class="edu-degree">Bachelor of Electrical Engineering</span>
+        <span class="edu-date">Sep 2019 – Jul 2023</span>
+      </div>
+      <p class="edu-school">Bahria University &nbsp;·&nbsp; Islamabad, Pakistan &nbsp;·&nbsp; CGPA: 3.54 / 4.0</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="section" id="projects">
+  <p class="section-label">Work Samples</p>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="proj-header">
+        <span class="proj-name">Quantum Gates Simulator on FPGA</span>
+        <span class="proj-type">Final Year Project</span>
+      </div>
+      <div class="proj-stack">
+        <span class="stack-tag">C++</span>
+        <span class="stack-tag">Xilinx Vivado</span>
+        <span class="stack-tag">Qiskit</span>
+        <span class="stack-tag">ILA Core</span>
+      </div>
+      <p class="proj-desc">
+        Architected a quantum gate simulation framework in C++ and ported it onto FPGA using Xilinx Vivado
+        with ILA Core for real-time signal analysis. Benchmarked against IBM Quantum Experience and
+        documented in a formal thesis.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- Licenses -->
+<section class="section" id="licenses">
+  <p class="section-label">Credentials</p>
+  <h2 class="section-title">Licenses &amp; Certifications</h2>
+  <div class="license-list">
+    <div class="license-item">
+      <span class="license-icon">🪪</span>
+      <div>
+        <p class="license-name">Full Ontario Class G Driver's License</p>
+        <p class="license-detail">Province of Ontario &nbsp;·&nbsp; Clean abstract available &nbsp;·&nbsp; Willing to travel to project / client sites</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>
+    Kamran Shahid &nbsp;·&nbsp;
+    <a href="mailto:kamranshahid.3030@gmail.com">kamranshahid.3030@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://linkedin.com/in/kamranshahid3030/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </p>
+  <p style="margin-top:6px; color: #1e2a45;">Windsor, ON &nbsp;·&nbsp; Open to Electrical / E&I / Controls Engineering roles</p>
+</footer>
+
+<div class="skill-tooltip" id="skillTooltip"></div>
+
+<script>
+  const skillInfo = {
+    'SCADA':                   'Industrial system for remotely monitoring and controlling equipment across a facility in real time.',
+    'PLC':                     'Programmable Logic Controller — ruggedized industrial computer used to automate electromechanical processes.',
+    'Field Instrumentation':   'Physical devices (sensors and transmitters) installed on-site to measure process variables like pressure, flow, and level.',
+    'Pressure Transmitters':   'Instruments that measure process pressure and transmit signals to a control system or SCADA.',
+    'Flow Meters':             'Devices that measure the volumetric or mass flow rate of liquids or gases through a pipeline.',
+    'Level Sensors':           'Instruments that detect and measure the level of liquid or bulk solids inside a vessel or tank.',
+    'Custody Transfer Metering': 'High-accuracy measurement used when ownership of a product (oil, gas) transfers between parties.',
+    'Calibration':             'Process of adjusting instruments to ensure their measurements fall within an acceptable accuracy range.',
+    'Power Systems Analysis':  'Study of electrical networks to evaluate stability, fault behavior, and power flow distribution.',
+    'Power Flow':              'Mathematical method for calculating how electrical energy is distributed through a transmission network.',
+    'Single-Line Diagrams':    'Simplified schematic representation of a three-phase power system used in engineering design.',
+    'AutoCAD':                 'Industry-standard drafting software for creating precise 2D and 3D technical engineering drawings.',
+    'MATLAB / Simulink':       'Numerical computing environment for engineering calculations and dynamic system simulation.',
+    'PowerWorld Simulator':    'Power systems software for simulating and analyzing large-scale electrical grid behavior.',
+    'Xilinx Vivado':           'Integrated design suite by AMD/Xilinx for programming and verifying FPGA and SoC devices.',
+    'PSpice':                  'Electronic circuit simulator for analyzing analog and mixed-signal circuit behavior before production.',
+    'Proteus':                 'PCB design and circuit simulation tool widely used for embedded systems prototyping.',
+    'Questa':                  'Advanced HDL simulation environment used for FPGA and ASIC verification workflows.',
+    'Python':                  'High-level, versatile language used extensively in automation, data science, and AI development.',
+    'C++':                     'High-performance systems language used in embedded, real-time, and computationally intensive applications.',
+    'C#':                      'Microsoft object-oriented language used in desktop applications and enterprise software.',
+    'Verilog / VHDL':          'Hardware description languages used to design and simulate digital logic circuits for FPGAs and ASICs.',
+    'Assembly':                'Low-level language for direct hardware control, used in microcontrollers and embedded systems.',
+    'scikit-learn':            'Python library providing tools for classical machine learning, preprocessing, and model evaluation.',
+    'Hugging Face':            'Platform and library for accessing and deploying state-of-the-art transformer-based AI models.',
+    'OpenAI API':              'API for integrating GPT and other OpenAI language models into custom software applications.',
+    'RAG':                     'Retrieval-Augmented Generation — AI architecture that grounds model responses in retrieved source documents.',
+    'Git':                     'Distributed version control system for tracking code changes and collaborating on software projects.',
+    'Selenium':                'Browser automation framework used for web scraping, UI testing, and workflow automation.',
+    'English — IELTS 7.5':    'Professional working proficiency in English; IELTS Academic score of 7.5 out of 9.',
+    'Urdu — Native':           'Native-level fluency in Urdu, one of the primary languages of Pakistan and India.'
+  };
+
+  const tooltip = document.getElementById('skillTooltip');
+  let hideTimer = null;
+
+  document.querySelectorAll('.skill-tag').forEach(tag => {
+    tag.addEventListener('mouseenter', () => {
+      clearTimeout(hideTimer);
+      const desc = skillInfo[tag.textContent.trim()];
+      if (!desc) return;
+
+      tooltip.textContent = desc;
+
+      const rect = tag.getBoundingClientRect();
+      const tipW = 320;
+      let left = rect.left;
+      if (left + tipW > window.innerWidth - 12) left = window.innerWidth - tipW - 12;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top  = (rect.bottom + 8) + 'px';
+
+      requestAnimationFrame(() => tooltip.classList.add('show'));
+    });
+
+    tag.addEventListener('mouseleave', () => {
+      hideTimer = setTimeout(() => tooltip.classList.remove('show'), 200);
+    });
+  });
+</script>
+
+</body>
+</html>
